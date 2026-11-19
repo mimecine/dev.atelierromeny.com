@@ -3,6 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+    "setup": "./setup.sh",
     "dev": "astro dev --host",
     "build": "rm -f node_modules/.astro/data-store.json && astro build",
     "preview": "astro preview --host",
