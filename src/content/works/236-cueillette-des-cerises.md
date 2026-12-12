@@ -4,7 +4,8 @@ title: Cueillette des Cerises
 categories: Arbres en fleurs
 w: 92
 h: 73
-location: null
+location: graphic studio
+new_location: Graphic Studio C
 note: null
 file: null
 year: '1995'
@@ -17,5 +18,7 @@ tags:
   - painting
   - tree
   - blossom
+  - impressionist
+  - landscape
 ---
 
