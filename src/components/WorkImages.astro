@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { work, transitionName } = Astro.props;
-const alt = work.data.title || "";
+const alt = [work.data.title, work.data.year_start, "by Edlef Romeny"].filter(Boolean).join(", ");
 // In the saved order: the main photo first, the detail (artwork alone, straightened) last.
 const gallery = imagesOf(work);
 // The chosen thumbnail is also the image shown for this page in search results.

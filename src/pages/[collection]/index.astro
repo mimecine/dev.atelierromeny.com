@@ -70,7 +70,8 @@ const items = works.flatMap((work, i) => {
   title={collection.data.title || undefined}
   cmsPath={collection.id === "_works" || collection.id === "works" ? "works" : `collections/entries/${collection.id}`}
   image={works[0] && thumbnailOf(works[0])}
-  description={`${collection.data.title || "Works"}: ${works.length} works by Edlef Romeny`}
+  description={`${collection.data.title || "Works"}: ${works.length} works by Edlef Romeny (1926–2017), Dutch painter in Provence.`}
+  fullTitle={`${collection.data.title || "Works"} by Edlef Romeny - Atelier Romeny`}
   searchable
   noindex={!isMenuCollection(collection.id)}
 >

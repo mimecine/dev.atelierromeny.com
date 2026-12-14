@@ -15,6 +15,8 @@ import { workTransitionName } from "@src/lib/view-transition";
 import { isMenuCollection } from "@src/lib/settings";
 import { byTitle, isShown, thumbnailOf, titleOf } from "@src/lib/works";
 import { sortManually } from "@src/lib/sections";
+import { getImage } from "astro:assets";
+import { BYLINE, SITE, creator, jsonLdString } from "@src/lib/artist";
 
 
 export async function getStaticPaths() {
@@ -129,9 +131,29 @@ const { count, index } = works.reduce(
   },
   { count: 0, index: 0 }
 );
+
+const workUrl = `${SITE}/works/${work.id}/`;
+const main = thumbnailOf(work)!;
+const mainImage = await getImage({ src: main, width: Math.min(main.width, 1600), format: "jpg" });
+const cm = (value: number) => ({ "@type": "QuantitativeValue", value, unitCode: "CMT" });
+const artwork = jsonLdString({
+  "@type": "VisualArtwork",
+  "@id": `${workUrl}#artwork`,
+  name: titleOf(work),
+  url: workUrl,
+  image: new URL(mainImage.src, SITE).href,
+  creator,
+  ...(work.data.year_start && { dateCreated: String(work.data.year_start) }),
+  ...(work.data.w && { width: cm(work.data.w) }),
+  ...(work.data.h && { height: cm(work.data.h) }),
+  ...(work.data.collections?.includes("selected-paintings") && { artform: "Painting" }),
+  ...(work.data.tags?.length && { keywords: work.data.tags.join(", ") }),
+});
 ---
 
 <Layout
+  fullTitle={`${[titleOf(work), work.data.year_start].filter(Boolean).join(", ")} - Edlef Romeny`}
+  jsonLd={artwork}
   title={titleOf(work)}
   cmsPath={`works/entries/${work.id}`}
   printInfo={[
@@ -140,11 +162,11 @@ const { count, index } = works.reduce(
     work.data.w && work.data.h && `${work.data.w} × ${work.data.h} cm`,
   ].filter(Boolean).join(", ")}
   image={thumbnailOf(work)}
-  description={[
-    `Edlef Romeny, ${titleOf(work)}`,
+  description={`${[
+    titleOf(work),
     work.data.year_start,
     work.data.w && work.data.h && `${work.data.w} × ${work.data.h} cm`,
-  ].filter(Boolean).join(", ")}
+  ].filter(Boolean).join(", ")}. By ${BYLINE}.`}
   bodyclasses="work-page"
   canonical={`/works/${work.id}/`}
   searchable={collection.id === "works"}

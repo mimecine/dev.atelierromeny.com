@@ -2,6 +2,7 @@
 export const prerender = true;
 import Layout from "@layouts/Layout.astro";
 import { loadSettings } from "@src/lib/settings";
+import { BYLINE, jsonLdString, person, website } from "@src/lib/artist";
 import CollectionSection from "@components/sections/CollectionSection.astro";
 import CarouselSection from "@components/sections/CarouselSection.astro";
 import ImageSection from "@components/sections/ImageSection.astro";
@@ -31,7 +32,7 @@ const components = {
 } as const;
 ---
 
-<Layout cmsPath="settings/entries/home">
+<Layout cmsPath="settings/entries/home" fullTitle={`${BYLINE} - Atelier Romeny`} jsonLd={jsonLdString(website, person)}>
   <div class="flex flex-col gap-8 pb-8">
     {
       sections

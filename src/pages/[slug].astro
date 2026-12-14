@@ -5,6 +5,7 @@ import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import { Image } from "astro:assets";
 import SearchMeta from "@components/SearchMeta.astro";
+import { jsonLdString, person, website } from "@src/lib/artist";
 import { type CollectionEntry, render, getEntry } from "astro:content";
 import { shortHash, getNavDigest } from "@src/lib/cache-key";
 const page = await getEntry("pages", String(Astro.params.slug));
@@ -26,7 +27,7 @@ const layeredCss = `html, html#slug-${page.id}.slug-${page.id} {
 }`;
 ---
 
-<Layout title={title} slug={page.id} cmsPath={`pages/entries/${page.id}`} bodyclasses={`slug-${page.id}`} description={note} image={image} frontmatter={page.data} searchable={page.data.published}>
+<Layout jsonLd={page.id === "bio" ? jsonLdString(website, person) : undefined} fullTitle={page.id === "bio" ? "Edlef Romeny (1926–2017), biography - Atelier Romeny" : undefined} title={title} slug={page.id} cmsPath={`pages/entries/${page.id}`} bodyclasses={`slug-${page.id}`} description={note} image={image} frontmatter={page.data} searchable={page.data.published}>
   <section class="grid max-w-4xl mx-auto py-4 font-serif">
     <SearchMeta type="page" title={title} />
     <div class="prose prose-lg w-full lg:w-4xl mx-auto [&>:first-child+*]:mt-0 [&>:first-child+*]:!pt-0 [&_:is(h1,h2,h3,h4)+p]:!pt-0">

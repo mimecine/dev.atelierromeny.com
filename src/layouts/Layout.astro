@@ -39,6 +39,10 @@ interface Props {
   /** This page's entry in Sveltia CMS, e.g. "works/entries/127-la-serviette-bleue";
    *  shown as an "Edit" link to whoever is signed in to the CMS in this browser */
   cmsPath?: string;
+  /** replaces the whole <title>, which is otherwise "<title> - Atelier Romeny" */
+  fullTitle?: string;
+  /** schema.org JSON-LD for this page, from jsonLdString() */
+  jsonLd?: string;
   [key: string]: unknown;
 }
 
@@ -53,6 +57,8 @@ const {
   canonical = Astro.url.pathname,
   printInfo,
   cmsPath,
+  fullTitle,
+  jsonLd,
   title = frontmatter?.title,
   ...props
 } = Astro.props;
@@ -80,7 +86,7 @@ const shareSource = image ?? resolveMedia(share_image);
 const share = shareSource
   ? await getImage({ src: shareSource, width: Math.min(shareSource.width, 1200), format: "jpg" })
   : undefined;
-const shareTitle = title ? `${title} - Atelier Romeny` : "Atelier Romeny";
+const shareTitle = fullTitle ?? (title ? `${title} - Atelier Romeny` : "Atelier Romeny");
 
 // Printing: the logo, an optional info line, the copyright and the signature sit in
 // the page margins (@page margin boxes), so they repeat on every sheet and fit A4 and
@@ -175,7 +181,9 @@ const isHome = Astro.url.pathname === "/";
         engines at the main domain (`site` in astro.config.mjs) */}
     {Astro.site && <link rel="canonical" href={new URL(canonical, Astro.site).href} />}
     <slot name="head" />
-    <title>{title && `${title} -`} Atelier Romeny</title>
+    <meta name="author" content="Edlef Romeny" />
+    <title>{shareTitle}</title>
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <ClientRouter />
     <style is:inline set:html={printCss} />
     {

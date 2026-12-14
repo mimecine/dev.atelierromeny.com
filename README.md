@@ -98,6 +98,13 @@ The search page (`src/pages/search.astro`) renders its own results. It lists col
 
 Only the collections linked from *Settings → Navigation* are open to search engines, along with the works shown under those collections, the home page and the markdown pages. Every other collection, the `/_works/` and `/works/` duplicates, Search and Saved are marked `noindex` (see `isMenuCollection` in `src/lib/settings.ts`). The collections' own "Shown In Menu" flag isn't used for this. The same pages are listed in `/sitemap.xml` (submitted in Google Search Console), and `robots.txt` points to it.
 
+**For search engines and AI agents** (all built from the same rule: menu collections and published pages only, and never location, note, rating or price):
+
+- **Structured data and titles:** `src/lib/artist.ts` holds the facts about the painter; home, bio and work pages carry schema.org JSON-LD.
+- **`/sitemap.xml`** lists each work's picture, **`/llms.txt`** is a plain-text guide for agents, **`/catalogue.json`** is the whole public catalogue (`src/lib/catalogue.ts`).
+- **`/mcp`** (`src/pages/mcp.ts`) is a public, read-only MCP server: `search_works`, `get_work`, `get_artist`. Add it in Claude Code with `claude mcp add --transport http atelier-romeny https://atelierromeny.com/mcp`.
+- **AI crawlers** are allowed or blocked in the Cloudflare dashboard, not in this repo (Cloudflare adds its own rules to `robots.txt`).
+
 ## Edit links
 
 When this browser is signed in to Sveltia (GitHub or local folder), every page shows a small "Edit" link at the top right, straight to its entry in the CMS:
